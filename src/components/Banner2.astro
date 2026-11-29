@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets'
+import myBanner from '../../src/assets/test.jpg'
+---
+
+<div class="banner-container">
+	<Image
+		src={myBanner}
+		alt="Field Biology Exploration"
+		class="banner-image"
+		loading="eager"
+	/>
+	<div class="banner-overlay">
+		<button
+			id="scroll-button"
+			class="absolute bottom-10 opacity-40 hover:opacity-100 transition-opacity duration-500 cursor-pointer"
+			aria-label="Scroll to content"
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="48"
+				height="48"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="white"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path d="m6 9 6 6 6-6"> </path>
+			</svg>
+		</button>
+		<script>
+			const button = document.getElementById('scroll-button')
+			button?.addEventListener('click', () => {
+				window.scrollTo({
+					top: window.innerHeight, // Baja exactamente la altura de la pantalla
+					behavior: 'smooth', // Desplazamiento fluido
+				})
+			})
+		</script>
+
+		<style>
+			.banner-container {
+				position: relative;
+				width: 100vw;
+				height: 100vh; /* Ocupa exactamente el alto de la pantalla */
+				margin-left: calc(
+					-50vw + 50%
+				); /* Centra el banner si el layout tiene padding */
+				margin-right: calc(-50vw + 50%);
+				overflow: hidden;
+				margin-top: 0px; /* Ajusta esto según el alto de tu menú para que el banner empiece arriba del todo */
+			}
+
+			.banner-image {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: center;
+			}
+
+			.banner-overlay {
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					to bottom,
+					rgba(0, 0, 0, 0.2),
+					rgba(0, 0, 0, 0.2)
+				);
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+			}
+		</style>
+	</div>
+</div>

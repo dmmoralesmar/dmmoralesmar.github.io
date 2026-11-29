@@ -1,6 +1,6 @@
 ---
 import { SITE_BASE, SocialLinks, WebsiteLinks } from '../consts'
-import LogoSVG from '../assets/logo.svg'
+import LogoSVG from '../assets/DMlogo.svg'
 import { Icon } from 'astro-icon/components'
 
 const today = new Date()
@@ -8,11 +8,11 @@ const today = new Date()
 
 <footer>
 	<div
-		class="app-container grid md:grid-cols-3 gap-12 py-16 border-t-2 border-foreground/50 dark:border-foreground-dark/50"
+		class="app-container grid md:grid-cols-3 gap-12 py-8 border-t-2 border-foreground/50 dark:border-foreground-dark/50"
 	>
 		<div>
 			<a href={`${SITE_BASE}/`} class="block w-fit" aria-label="Home">
-				<LogoSVG height={36} width={36} />
+				<LogoSVG height={50} width={50} />
 			</a>
 		</div>
 		<div>
@@ -37,7 +37,6 @@ const today = new Date()
 					class="text-lg"
 					aria-label="RSS Feed"
 				>
-					<Icon name="mdi:rss" class="w-6 h-6" />
 				</a>
 			</div>
 		</div>

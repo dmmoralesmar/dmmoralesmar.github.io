@@ -11,4 +11,19 @@ const blog = defineCollection({
 	}),
 })
 
-export const collections = { blog }
+const publications = defineCollection({
+	type: 'content',
+	schema: z.object({
+		title: z.string(),
+		authors: z.string(),
+		journal: z.string(),
+		pubDate: z.coerce.date(),
+		doi: z.string().url().optional(),
+		url: z.string().url().optional(),
+	}),
+})
+
+export const collections = {
+	blog: blog,
+	publications: publications,
+}

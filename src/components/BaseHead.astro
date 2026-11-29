@@ -10,11 +10,8 @@ interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 
-const { title, description, image = `${SITE_BASE}/saral-og.jpg` } = Astro.props
+const { title, description, image = `${SITE_BASE}/test.jpg` } = Astro.props
 ---
-
-<!-- Prevent search indexing for theme demo page --><!-- REMOVE FOR YOUR SITE -->
-<meta name="robots" content="noindex" />
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />

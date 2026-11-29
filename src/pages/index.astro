@@ -4,6 +4,7 @@ import { SITE_BASE, SocialLinks } from '../consts'
 import { Icon } from 'astro-icon/components'
 import BlogCard from '../components/BlogCard.astro'
 import { getCollection } from 'astro:content'
+import Banner2 from '@/components/Banner2.astro'
 
 const posts = (await getCollection('blog'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -11,15 +12,18 @@ const posts = (await getCollection('blog'))
 ---
 
 <BaseLayout>
+	<Banner2 />
 	<main
-		class="app-container flex flex-col gap-12 justify-center py-36 md:py-48 pt-44 md:pt-56 relative"
+		class="app-container flex flex-col gap-4 justify-center py-4 md:py-4 pt-4 md:pt-4 relative"
 	>
 		<div>
-			<p class="block text-3xl opacity-70 mt-9 mb-4">Welcome to</p>
-			<h1 class="text-8xl font-bold leading-none">Saral Theme</h1>
+			<p class="block text-3xl opacity-70 mt-9 mb-4">Field Biology</p>
+			<h1 class="text-5xl font-bold leading-none">
+				Darwin M. Morales Martínez
+			</h1>
 		</div>
 		<p class="text-2xl max-w-2xl font-light leading-normal">
-			A simple theme for personal blog sites, created for Astro framework.
+			Ph.D. Candidate, Louisiana State University, USA
 		</p>
 		<div class="flex flex-wrap gap-8">
 			{
@@ -37,27 +41,20 @@ const posts = (await getCollection('blog'))
 	</main>
 
 	<!-- Recent Posts Section -->
-	<section class="app-container">
-		<h2 class="section-title">Recent Posts</h2>
-		<div class="posts-grid-container">
-			{posts.map((post) => <BlogCard post={post} />)}
-		</div>
-		<a class="btn-secondary" href={`${SITE_BASE}/blog`}
-			>Read All
-			<Icon size={20} name="mdi:arrow-right" />
-		</a>
-	</section>
-
-	<!-- Recent Posts Section -->
-	<section class="app-container py-42 grid lg:grid-cols-2 gap-28 lg:gap-10">
+	<section class="app-container py-20 grid lg:grid-cols-2 gap-28 lg:gap-10">
 		<div class="space-y-6">
 			<h2 class="section-title">About Me</h2>
 			<p class="text-lg max-w-xl pb-4">
-				A brief introduction about yourself. You can include your profession,
-				hobbies, interests, or anything you'd like visitors to know about you.
+				I am a PhD Candidate in Biological Sciences at Louisiana State
+				University (LSU) and a Research Associate with the LSU Museum of Natural
+				Science. I specialize in field-based biology, prioritizing active
+				exploration as the foundation of biological data. My work integrates
+				classical taxonomy with cutting-edge physiological and molecular
+				research to understand how mammals adapt and diversify in complex
+				ecosystems.
 			</p>
-			<a class="btn-secondary" href={`${SITE_BASE}/about`}
-				>Go to About
+			<a class="btn-secondary" href={`${SITE_BASE}/blog`}
+				>Go to Research
 				<Icon size={20} name="mdi:arrow-right" />
 			</a>
 		</div>
@@ -69,7 +66,7 @@ const posts = (await getCollection('blog'))
 			<div class="flex flex-wrap mt-auto space-x-4">
 				<a
 					class="btn-primary"
-					href="mailto:example@email.com"
+					href="mailto:dmmoralesmar@gmail.com"
 					download
 					target="_blank"
 					>Get in touch
