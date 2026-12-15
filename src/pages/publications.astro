@@ -27,7 +27,9 @@ const shortAuthors = (authors: string) => {
 		.split(authors.includes(';') ? ';' : ',')
 		.map((a) => a.trim())
 		.filter(Boolean)
-	if (list.length <= MAX_AUTHORS) return null
+	if (list.length <= MAX_AUTHORS) {
+		return null
+	}
 	const me = list.findIndex((a) => plain(a).includes(MY_NAME))
 	const first = list.slice(0, SHOW_FIRST).join(', ')
 	const mine =

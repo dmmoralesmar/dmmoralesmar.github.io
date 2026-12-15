@@ -20,7 +20,10 @@ const today = new Date()
 			<div class="flex flex-wrap gap-4 mt-4">
 				{
 					WebsiteLinks.filter((link) => link.name !== 'Home').map((link) => (
-						<a class="text-lg hover:underline underline-offset-4" href={`${SITE_BASE}/${link.url}`}>
+						<a
+							class="text-lg hover:underline underline-offset-4"
+							href={`${SITE_BASE}/${link.url}`}
+						>
 							{link.name}
 						</a>
 					))

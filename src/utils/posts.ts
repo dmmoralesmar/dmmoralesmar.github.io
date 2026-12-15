@@ -9,5 +9,7 @@ export async function getPosts() {
 		'blog',
 		({ data }) => import.meta.env.DEV || !data.draft
 	)
-	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	return posts.sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+	)
 }

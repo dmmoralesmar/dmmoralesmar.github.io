@@ -22,7 +22,9 @@ const blocks: Block[] = []
 sorted.forEach((item, i) => {
 	blocks.push({ kind: 'news', item })
 	instagram.forEach((url, k) => {
-		if (postAfter[k] === i) blocks.push({ kind: 'post', url })
+		if (postAfter[k] === i) {
+			blocks.push({ kind: 'post', url })
+		}
 	})
 })
 // Split where the infographic goes: after the story number `breakAfter`
@@ -33,7 +35,7 @@ const segments =
 	cut === -1 ? [blocks] : [blocks.slice(0, cut), blocks.slice(cut)]
 
 const fmt = (d: string) =>
-	new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {
+	new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', {
 		year: 'numeric',
 		month: 'long',
 		day: 'numeric',
