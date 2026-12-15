@@ -1,10 +1,11 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import { getPosts } from '../../utils/posts'
 import BlogPostLayout from '../../layouts/BlogPostLayout.astro'
 import type { MarkdownHeading } from 'astro'
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog')
+	const posts = await getPosts()
 	const headings = await Promise.all(
 		posts.map(async (post) => {
 			const data = await post.render()

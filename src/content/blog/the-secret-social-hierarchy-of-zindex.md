@@ -1,4 +1,5 @@
 ---
+draft: true # demo post from the theme, kept as a template
 title: 'The Secret Social Hierarchy of z-index'
 description: |
   Uncovering the hidden, dramatic social order governed by the CSS z-index property.

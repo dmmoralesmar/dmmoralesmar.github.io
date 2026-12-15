@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { Icon } from 'astro-icon/components'
+import { Image } from 'astro:assets'
+import { SITE_BASE } from '../consts'
+import { featured, news, instagram, type NewsItem } from '../data/media'
+import clipping from '../assets/media/el-espectador-topo.jpg'
+import infographic from '../assets/media/infografia-murcielagos.jpg'
+
+const sorted = [...news].sort((a, b) => b.date.localeCompare(a.date))
+// Where the infographic breaks up the list (after this many stories)
+const breakAfter = 3
+
+// Stories and Instagram posts flow together in two loose columns. Posts are
+// spread evenly through the stories, newest first, so the list never runs
+// long without a picture.
+type Block = { kind: 'news'; item: NewsItem } | { kind: 'post'; url: string }
+const postAfter = instagram.map((_, k) =>
+	Math.floor((k * sorted.length) / instagram.length)
+)
+const blocks: Block[] = []
+sorted.forEach((item, i) => {
+	blocks.push({ kind: 'news', item })
+	instagram.forEach((url, k) => {
+		if (postAfter[k] === i) blocks.push({ kind: 'post', url })
+	})
+})
+// Split where the infographic goes: after the story number `breakAfter`
+const cut = blocks.findIndex(
+	(b) => b.kind === 'news' && b.item === sorted[breakAfter]
+)
+const segments =
+	cut === -1 ? [blocks] : [blocks.slice(0, cut), blocks.slice(cut)]
+
+const fmt = (d: string) =>
+	new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+		timeZone: 'UTC',
+	})
+---
+
+<BaseLayout title="Media | Darwin Morales">
+	<main class="app-container pt-36">
+		<h1 class="text-6xl pb-8 font-bold">Media</h1>
+		<p class="md:w-2/3 text-lg leading-relaxed">
+			News coverage and outreach about our research on mammals. Most stories are
+			in Spanish.
+		</p>
+	</main>
+
+	<!-- Featured: rediscovery -->
+	<section class="app-container py-12">
+		<article
+			class="grid lg:grid-cols-[3fr_2fr] gap-8 items-center rounded-2xl p-6 md:p-8 bg-foreground/5 dark:bg-foreground-dark/5"
+		>
+			<a
+				href={`${SITE_BASE}${featured.pdf}`}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="block overflow-hidden rounded-xl shadow-md"
+				aria-label="Open the newspaper page (PDF)"
+			>
+				<Image
+					src={clipping}
+					alt="El Espectador newspaper page with the story of the rediscovered shrew, illustrated with a photo of the animal on moss."
+					widths={[800, 1600]}
+					sizes="(min-width: 1024px) 60vw, 100vw"
+					class="w-full h-auto hover:scale-[1.02] transition-transform duration-500"
+				/>
+			</a>
+			<div class="space-y-4">
+				<p
+					class="text-sm uppercase tracking-widest font-semibold text-primary dark:text-primary-dark"
+				>
+					{featured.label}
+				</p>
+				<h2 class="text-3xl font-bold leading-tight" lang="es">
+					{featured.title}
+				</h2>
+				<p class="opacity-70">
+					{featured.outlet} · {fmt(featured.date)}
+				</p>
+				<p class="text-lg leading-relaxed">{featured.summary}</p>
+				<a
+					class="btn-secondary inline-flex items-center gap-2"
+					href={`${SITE_BASE}${featured.pdf}`}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Read the newspaper page (PDF)
+					<Icon size={20} name="mdi:arrow-right" />
+				</a>
+			</div>
+		</article>
+	</section>
+
+	<!-- News and Instagram, in two loose columns -->
+	<section class="app-container py-8">
+		<h2 class="section-title pb-6">In the news</h2>
+		{
+			segments.map((segment, si) => (
+				<Fragment>
+					<div class="media-flow">
+						{segment.map((b) =>
+							b.kind === 'news' ? (
+								<article class="media-block news-item space-y-1">
+									<time datetime={b.item.date} class="opacity-60">
+										{fmt(b.item.date)} · {b.item.outlet}
+									</time>
+									<a
+										href={b.item.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="text-xl font-medium hover:underline underline-offset-4 flex items-start gap-2"
+										lang={b.item.lang ?? 'es'}
+									>
+										{b.item.title}
+										<Icon
+											name="mdi:open-in-new"
+											size={18}
+											class="shrink-0 mt-1 opacity-60"
+										/>
+									</a>
+									<p class="opacity-80">{b.item.summary}</p>
+								</article>
+							) : (
+								<div class="media-block">
+									<blockquote
+										class="instagram-media"
+										data-instgrm-permalink={b.url}
+										data-instgrm-version="14"
+										style="margin:0 auto; max-width:540px; width:100%;"
+									>
+										<a href={b.url} target="_blank" rel="noopener noreferrer">
+											View this post on Instagram
+										</a>
+									</blockquote>
+								</div>
+							)
+						)}
+					</div>
+					{si === 0 && segments.length > 1 && (
+						<figure class="max-w-2xl mx-auto space-y-3 py-12">
+							<a
+								href={`${SITE_BASE}/media/infografia-murcielagos-amazonia.pdf`}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="block overflow-hidden rounded-xl shadow-md"
+								aria-label="Open the infographic (PDF)"
+							>
+								<Image
+									src={infographic}
+									alt="Infographic “Murciélagos de la Amazonia colombiana”: 124 bat species, what they eat and where they roost."
+									widths={[700, 1400]}
+									sizes="(min-width: 768px) 672px, 100vw"
+									class="w-full h-auto"
+								/>
+							</a>
+							<figcaption class="text-sm text-center opacity-70">
+								<span lang="es">Murciélagos de la Amazonia colombiana</span>.
+								Infographic, Instituto SINCHI (2020). Photographs and text by
+								Darwin Morales.
+							</figcaption>
+						</figure>
+					)}
+				</Fragment>
+			))
+		}
+	</section>
+</BaseLayout>
+
+<script is:inline async src="https://www.instagram.com/embed.js"></script>
+
+<style>
+	/* Two loose columns from large screens up: blocks of different heights
+	   stack like a masonry wall instead of lining up in rows. */
+	.media-flow {
+		columns: 1;
+		column-gap: 3rem;
+	}
+	@media (min-width: 1024px) {
+		.media-flow {
+			columns: 2;
+		}
+	}
+	.media-block {
+		break-inside: avoid;
+		padding-block: 1.5rem;
+	}
+	.news-item {
+		border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+	}
+</style>

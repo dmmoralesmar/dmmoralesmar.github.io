@@ -8,6 +8,8 @@ const blog = defineCollection({
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		coverImageCredit: z.string().optional(),
+		// Drafts show in `npm run dev` but are left out of the published site
+		draft: z.boolean().default(false),
 	}),
 })
 

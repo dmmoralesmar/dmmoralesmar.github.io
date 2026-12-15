@@ -1,90 +1,78 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { Icon } from 'astro-icon/components'
-import { getCollection } from 'astro:content'
-import Image from 'astro/components/Image.astro'
-import Paisaje1 from '../../src/assets/test.jpg'
-import Paisaje2 from '../../src/assets/test.jpg'
+import { Image } from 'astro:assets'
+import mammalsPhoto from '../assets/photography/mammals.jpg'
+import landscapesPhoto from '../assets/photography/landscapes.jpg'
 
-const posts = (await getCollection('blog'))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 4)
+const collections = [
+	{
+		title: 'Mammals',
+		photo: mammalsPhoto,
+		alt: 'Close-up of a fruit-eating bat with large ears and a pointed nose leaf.',
+		text: 'I provide high-quality, geography-tracked imagery via iNaturalist to support biodiversity open data.',
+		url: 'https://www.inaturalist.org/observations?place_id=any&user_id=dmmoralesmar&verifiable=any',
+		cta: 'View Collection on iNaturalist',
+	},
+	{
+		title: 'Landscapes',
+		photo: landscapesPhoto,
+		alt: 'A photographer with a tripod on a ridge above a misty Amazonian forest at sunrise.',
+		text: 'Visual narratives and journals of my journeys across Neotropical ecosystems.',
+		url: 'https://www.behance.net/dmmoralesmar',
+		cta: 'View Portfolio on Behance',
+	},
+]
 ---
 
-<BaseLayout>
+<BaseLayout title="Photography | Darwin Morales">
 	<main class="app-container pt-36">
 		<h1 class="text-6xl pb-8 font-bold">Photography</h1>
 		<p class="md:w-2/3 text-lg leading-relaxed">
-			Welcome to my photography page! Here you'll find two projects'
-			collections:
-			<b>Mammals</b> and <b>Landscapes</b> photography. I hope you enjoy and use
-			as you wish.
+			Welcome to my photography page! Here you'll find two collections:
+			<b>Mammals</b> and <b>Landscapes</b> photography. I hope you enjoy them
+			and use them as you wish.
 		</p>
 	</main>
-	<!-- Recent Posts Section -->
-	<section class="app-container py-12 grid lg:grid-cols-2 gap-12">
-		<div class="group cursor-pointer">
-			<div
-				class="overflow-hidden rounded-2xl shadow-md transition-all duration-500 group-hover:shadow-xl"
-			>
-				<Image
-					src={Paisaje1}
-					alt="Mammals collection"
-					class="object-cover w-full aspect-[4/3] transition-transform duration-500 group-hover:scale-105"
-				/>
-			</div>
-			<div class="mt-6 space-y-3">
-				<h2 class="text-3xl font-bold tracking-tight">Mammals!</h2>
-				<p
-					class="text-gray-600 dark:text-gray-400 leading-relaxed border-l-4 border-primary pl-4"
-				>
-					"Curated, specimen-based photography for scientific and general use."
-				</p>
-				<p class="text-md opacity-90">
-					I provide high-quality, geography-tracked imagery via iNaturalist to
-					support biodiversity open data.
-				</p>
-				<a
-					class="btn-secondary inline-flex items-center gap-2"
-					target="_blank"
-					href="https://www.inaturalist.org/observations?place_id=any&user_id=dmmoralesmar&verifiable=any"
-				>
-					View Collection on iNaturalist
-					<Icon size={20} name="mdi:arrow-right" />
-				</a>
-			</div>
-		</div>
 
-		<div class="group cursor-pointer">
-			<div
-				class="overflow-hidden rounded-2xl shadow-md transition-all duration-500 group-hover:shadow-xl"
-			>
-				<Image
-					src={Paisaje2}
-					alt="Landscapes collection"
-					class="object-cover w-full aspect-[4/3] transition-transform duration-500 group-hover:scale-105"
-				/>
-			</div>
-			<div class="mt-6 space-y-3">
-				<h2 class="text-3xl font-bold tracking-tight">Landscapes</h2>
-				<p
-					class="text-gray-600 dark:text-gray-400 leading-relaxed border-l-4 border-primary pl-4"
-				>
-					"Reflections from the field: Where science meets experience."
-				</p>
-				<p class="text-md opacity-90">
-					Visual narratives and journals of my journeys across Neotropical
-					ecosystems.
-				</p>
-				<a
-					class="btn-secondary inline-flex items-center gap-2"
-					href="https://www.behance.net/dmmoralesmar"
-					target="_blank"
-				>
-					View Portfolio on Behance
-					<Icon size={20} name="mdi:arrow-right" />
-				</a>
-			</div>
-		</div>
-	</section></BaseLayout
->
+	<section class="app-container py-12 grid lg:grid-cols-2 gap-12">
+		{
+			collections.map((c) => (
+				<article class="group">
+					<a
+						href={c.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="block overflow-hidden rounded-2xl shadow-md transition-all duration-500 group-hover:shadow-xl"
+						aria-label={c.cta}
+					>
+						<Image
+							src={c.photo}
+							alt={c.alt}
+							widths={[600, 1200]}
+							sizes="(min-width: 1024px) 50vw, 100vw"
+							class="object-cover w-full aspect-square transition-transform duration-500 group-hover:scale-105"
+						/>
+					</a>
+					<div class="mt-6 space-y-3">
+						<h2 class="text-3xl font-bold tracking-tight">
+							<a href={c.url} target="_blank" rel="noopener noreferrer">
+								{c.title}
+							</a>
+						</h2>
+						<p class="text-md opacity-90">{c.text}</p>
+						<a
+							class="btn-secondary inline-flex items-center gap-2"
+							href={c.url}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{c.cta}
+							<Icon size={20} name="mdi:arrow-right" />
+						</a>
+					</div>
+				</article>
+			))
+		}
+	</section>
+</BaseLayout>

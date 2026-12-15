@@ -7,10 +7,38 @@ const publications = (await getCollection('publications')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 )
 
-const formatDate = (date: Date) => date.getFullYear().toString()
+// Very long author lists (e.g. data papers) are shortened to the first few
+// authors plus my own position; the full list opens on click.
+const MY_NAME = 'morales-martinez'
+const MAX_AUTHORS = 20
+const SHOW_FIRST = 3
+const plain = (t: string) =>
+	t
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+const ordinal = (n: number) => {
+	const s = ['th', 'st', 'nd', 'rd']
+	const v = n % 100
+	return n + (s[(v - 20) % 10] || s[v] || s[0])
+}
+const shortAuthors = (authors: string) => {
+	const list = authors
+		.split(authors.includes(';') ? ';' : ',')
+		.map((a) => a.trim())
+		.filter(Boolean)
+	if (list.length <= MAX_AUTHORS) return null
+	const me = list.findIndex((a) => plain(a).includes(MY_NAME))
+	const first = list.slice(0, SHOW_FIRST).join(', ')
+	const mine =
+		me >= SHOW_FIRST
+			? `, … ${list[me]} (${ordinal(me + 1)} of ${list.length} authors)`
+			: ''
+	return { text: `${first}${mine}, et al.`, total: list.length }
+}
 ---
 
-<BaseLayout>
+<BaseLayout title="Publications | Darwin Morales">
 	<main class="app-container pt-36">
 		<h1 class="text-6xl pb-8 font-bold">Publications</h1>
 
@@ -28,19 +56,37 @@ const formatDate = (date: Date) => date.getFullYear().toString()
 								set:html={pub.data.title}
 							/>
 
-							<p class="text-lg opacity-80 leading-relaxed">
-								{pub.data.authors}
-							</p>
+							{(() => {
+								const short = shortAuthors(pub.data.authors)
+								return short ? (
+									<details class="text-lg opacity-80 leading-relaxed group/authors">
+										<summary class="cursor-pointer list-none">
+											{short.text}{' '}
+											<span class="text-sm underline underline-offset-4 opacity-70 group-open/authors:hidden">
+												Show all {short.total}
+											</span>
+											<span class="text-sm underline underline-offset-4 opacity-70 hidden group-open/authors:inline">
+												Hide
+											</span>
+										</summary>
+										<p class="pt-2">{pub.data.authors}</p>
+									</details>
+								) : (
+									<p class="text-lg opacity-80 leading-relaxed">
+										{pub.data.authors}
+									</p>
+								)
+							})()}
 
-							<div class="flex flex-col md:flex-row md:items-center gap-1 md:gap-6">
-								<span class="text-md font-medium">{pub.data.journal}</span>
+							<p class="leading-relaxed">
+								<span class="text-md font-medium mr-4">{pub.data.journal}</span>
 
 								{pub.data.doi && (
 									<a
 										href={pub.data.doi}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="inline-flex items-center gap-1.5 text-sm font-mono opacity-60 hover:opacity-100 hover:text-primary transition-all underline underline-offset-4"
+										class="inline-flex items-center gap-1.5 text-sm font-mono opacity-60 whitespace-nowrap hover:opacity-100 hover:text-primary transition-all underline underline-offset-4"
 									>
 										<Icon name="mdi:link-variant" size={16} />
 										{pub.data.doi.replace('https://doi.org/', '')}
@@ -56,7 +102,7 @@ const formatDate = (date: Date) => date.getFullYear().toString()
 										View Full Text
 									</a>
 								)}
-							</div>
+							</p>
 						</div>
 					</div>
 				))

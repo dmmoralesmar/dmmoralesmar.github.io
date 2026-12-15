@@ -1,4 +1,5 @@
 ---
+draft: true # demo post from the theme, kept as a template
 title: 'A Brief Treatise on the Colour of Tuesdays'
 description: |
   A completely serious and not-at-all-scientific investigation into why Tuesday feels overwhelmingly beige.

@@ -2,45 +2,52 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { SITE_BASE, SocialLinks } from '../consts'
 import { Icon } from 'astro-icon/components'
-import BlogCard from '../components/BlogCard.astro'
-import { getCollection } from 'astro:content'
 import Banner2 from '@/components/Banner2.astro'
-
-const posts = (await getCollection('blog'))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 4)
+import { Image } from 'astro:assets'
+import headshot from '../assets/headshot.jpg'
 ---
 
 <BaseLayout>
 	<Banner2 />
 	<main
-		class="app-container flex flex-col gap-4 justify-center py-4 md:py-4 pt-4 md:pt-4 relative"
+		class="app-container grid lg:grid-cols-2 gap-10 items-center py-4 relative"
 	>
-		<div>
-			<p class="block text-3xl opacity-70 mt-9 mb-4">Field Biology</p>
-			<h1 class="text-5xl font-bold leading-none">
-				Darwin M. Morales Martínez
-			</h1>
+		<div class="flex flex-col gap-4">
+			<div>
+				<p class="block text-3xl opacity-70 mt-9 mb-4">Field Biology</p>
+				<h1 class="text-5xl font-bold leading-none">
+					Darwin M. Morales Martínez
+				</h1>
+			</div>
+			<p class="text-2xl max-w-2xl font-light leading-normal">
+				Ph.D. Candidate, Louisiana State University, USA
+			</p>
+			<div class="flex flex-wrap gap-8">
+				{
+					SocialLinks.map((link) => (
+						<a
+							class="text-xl text-primary dark:text-primary-dark underline hover:underline underline-offset-4"
+							href={link.url}
+							target="_blank"
+						>
+							{link.name}
+						</a>
+					))
+				}
+			</div>
 		</div>
-		<p class="text-2xl max-w-2xl font-light leading-normal">
-			Ph.D. Candidate, Louisiana State University, USA
-		</p>
-		<div class="flex flex-wrap gap-8">
-			{
-				SocialLinks.map((link) => (
-					<a
-						class="text-xl text-primary dark:text-primary-dark underline hover:underline underline-offset-4"
-						href={link.url}
-						target="_blank"
-					>
-						{link.name}
-					</a>
-				))
-			}
-		</div>
+		<figure class="mt-9 w-56 md:w-64 lg:w-72">
+			<Image
+				src={headshot}
+				alt="Portrait of Darwin Morales in a beanie and scarf, in front of a frozen waterfall."
+				widths={[300, 600]}
+				sizes="288px"
+				class="w-full h-auto rounded-2xl shadow-md"
+			/>
+		</figure>
 	</main>
 
-	<!-- Recent Posts Section -->
+	<!-- About + contact -->
 	<section class="app-container py-20 grid lg:grid-cols-2 gap-28 lg:gap-10">
 		<div class="space-y-6">
 			<h2 class="section-title">About Me</h2>
@@ -49,11 +56,10 @@ const posts = (await getCollection('blog'))
 				University (LSU) and a Research Associate with the LSU Museum of Natural
 				Science. I specialize in field-based biology, prioritizing active
 				exploration as the foundation of biological data. My work integrates
-				classical taxonomy with cutting-edge physiological and molecular
-				research to understand how mammals adapt and diversify in complex
-				ecosystems.
+				classical taxonomy with morphological and molecular research to
+				understand how mammals diversify in complex ecosystems.
 			</p>
-			<a class="btn-secondary" href={`${SITE_BASE}/blog`}
+			<a class="btn-secondary" href={`${SITE_BASE}/research`}
 				>Go to Research
 				<Icon size={20} name="mdi:arrow-right" />
 			</a>
@@ -64,15 +70,14 @@ const posts = (await getCollection('blog'))
 				Use the buttons below for my resume & email.
 			</p>
 			<div class="flex flex-wrap mt-auto space-x-4">
-				<a
-					class="btn-primary"
-					href="mailto:dmmoralesmar@gmail.com"
-					download
-					target="_blank"
+				<a class="btn-primary" href="mailto:dmmoralesmar@gmail.com"
 					>Get in touch
 					<Icon height={20} name="mdi:email" />
 				</a>
-				<a class="btn-secondary" href="https://example.com" target="_blank"
+				<a
+					class="btn-secondary"
+					href={`${SITE_BASE}/Darwin_Morales_CV.pdf`}
+					download="Darwin_Morales_CV.pdf"
 					>Download Resume
 					<Icon height={20} name="mdi:arrow-collapse-down" />
 				</a>

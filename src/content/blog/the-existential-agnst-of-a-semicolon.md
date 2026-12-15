@@ -1,4 +1,5 @@
 ---
+draft: true # demo post from the theme, kept as a template
 title: 'The Existential Angst of a Semicolon'
 description: |
   An intimate look into the mind of a semicolon as it grapples with its relevance in a changing world.

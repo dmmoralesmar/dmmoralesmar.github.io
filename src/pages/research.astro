@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SurveyMap from '../components/SurveyMap.astro'
+import { Image } from 'astro:assets'
+import shrewTree from '../assets/research/shrew_tree.svg?raw'
+import andes1 from '../assets/research/andes_1.jpg'
+import andes2 from '../assets/research/andes_2.jpg'
+import gap1 from '../assets/research/gap_01.jpg'
+import gap2 from '../assets/research/gap_02.jpg'
+import radiation from '../assets/research/radiation_1.jpg'
+
+// Column widths proportional to each image's aspect ratio, so a pair of
+// figures side by side ends up the same height.
+type Size = { width: number; height: number }
+const pairCols = (a: Size, b: Size) =>
+	`${(a.width / a.height).toFixed(3)}fr ${(b.width / b.height).toFixed(3)}fr`
+// The tree is an inline SVG (viewBox 740 x 800)
+const treeSize = { width: 740, height: 800 }
+---
+
+<BaseLayout title="Research | Darwin Morales">
+	<main class="app-container pt-36 pb-20">
+		<div class="research-column">
+			<h1 class="text-5xl md:text-6xl pb-8 font-bold">Research Projects</h1>
+		</div>
+
+		<div class="research-column pt-8 space-y-24">
+			<!-- 1. Diversification -->
+			<section class="research-project" id="diversification">
+				<h2>Drivers of diversification in small mammal radiations</h2>
+				<p>
+					Rodents, bats, shrews and marsupials hold most of the world's mammal
+					diversity and many of its major radiations. Some of these clades
+					diversified with striking changes in phenotype, while others radiated
+					with almost no morphological change. I want to understand the drivers
+					and constraints behind this contrast. I connect morphology,
+					distributions and ecology in a macroevolutionary framework, with a
+					focus on the Neotropics, where the causes of diversification remain
+					elusive for most groups.
+				</p>
+				<div
+					class="figure-pair"
+					style={`--cols: ${pairCols(treeSize, radiation)}`}
+				>
+					<div class="shrew-tree" set:html={shrewTree} />
+					<Image
+						src={radiation}
+						alt="Grid of twelve bat portraits showing the wide variety of ear and nose-leaf shapes."
+						widths={[500, 900]}
+						sizes="(min-width: 768px) 512px, 100vw"
+					/>
+				</div>
+			</section>
+
+			<!-- 2. Northern Andes -->
+			<section class="research-project" id="andes">
+				<h2>The northern Andes as a catalyst for speciation</h2>
+				<p>
+					The Andes are the main biogeographic feature of South America and
+					shape the distributions of countless species. The cordillera can drive
+					diversification through habitat complexity and its geological history.
+					It can also split lowland populations, isolate highland ones and limit
+					dispersal. It has even served as a corridor for temperate species
+					moving into the tropics from the north and south. Yet these processes
+					remain poorly understood in the northern Andes. I combine traditional
+					taxonomy, phylogenetics, historical biogeography and genomics to test
+					how the northern Andes shaped small mammal diversity in northern South
+					America. I aim to identify the main barriers to dispersal across the
+					cordillera, the traits that favored or limited colonization of high
+					elevations, and the genetic processes that shape diversity in
+					highlands and lowlands.
+				</p>
+				<div class="figure-pair" style={`--cols: ${pairCols(andes1, andes2)}`}>
+					<Image
+						src={andes1}
+						alt="Relief map of the northern Andes in Colombia showing the localities of small-eared shrew species (Cryptotis) and the main barriers: river valleys, canyons and depressions."
+						widths={[600, 1000]}
+						sizes="(min-width: 768px) 350px, 100vw"
+					/>
+					<Image
+						src={andes2}
+						alt="High-Andean páramo with frailejones surrounding a lagoon."
+						widths={[800, 1400]}
+						sizes="(min-width: 768px) 670px, 100vw"
+					/>
+				</div>
+			</section>
+
+			<!-- 3. Conservation gap -->
+			<section class="research-project" id="conservation-gap">
+				<h2>Mind the conservation gap</h2>
+				<p>
+					Much of mammal diversity is still undiscovered, and small mammals are
+					where the gap is widest. About 1 in 10 mammal species is Data
+					Deficient on the IUCN Red List, and rodents, bats and shrews account
+					for nearly 90% of them. Hundreds more have never been assessed. I
+					collect the field data needed to bring these species into conservation
+					planning. This includes resolving taxonomy, rediscovering lost
+					species, mapping distributions, estimating population sizes, and using
+					genomic data to set extinction thresholds for poorly known, rare small
+					mammals.
+				</p>
+				<div class="figure-pair" style={`--cols: ${pairCols(gap1, gap2)}`}>
+					<figure>
+						<Image
+							src={gap1}
+							alt="Front portrait of Lonchorhina marinkellei, a bat with a long, upright nose leaf."
+							widths={[400, 800]}
+							sizes="(min-width: 768px) 350px, 100vw"
+						/>
+						<figcaption>
+							<i>Lonchorhina marinkellei</i>, an endemic bat of the Colombian
+							Amazon.
+						</figcaption>
+					</figure>
+					<figure>
+						<Image
+							src={gap2}
+							alt="Cryptotis thomasi, a small-eared shrew, resting on a large leaf."
+							widths={[600, 1200]}
+							sizes="(min-width: 768px) 670px, 100vw"
+						/>
+						<figcaption>
+							<i>Cryptotis thomasi</i>, an endemic shrew from the Eastern
+							Cordillera of Colombia.
+						</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<!-- 4. Inventories -->
+			<section class="research-project" id="inventories">
+				<h2>Mammal inventories</h2>
+				<p>
+					Huge areas of the Neotropics remain undocumented, and their biological
+					information is partial or missing. Newly collected specimens are
+					critical to support an incredible range of questions in genomics,
+					evolution and morphology, and they support disease surveillance.
+					Additionally, improving our knowledge of what species exist, where
+					they live, and how many of them are out there is key for conservation.
+					Species richness and endemism are still the measures used for
+					conservation policy and environmental decisions. Yet local data are
+					usually absent, so they are inferred from secondary sources, which can
+					underestimate or overestimate true diversity. That is why I contribute
+					to natural history collections, adding specimens and tissues that
+					follow good practices, usually documented with photographs taken
+					directly in the field. This creates a voucher-verified reference for
+					future research, and it feeds public databases that support better
+					environmental policy.
+				</p>
+				<SurveyMap label="Surveyed localities since 2012" />
+			</section>
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	/* One centred reading column, like a long-form article */
+	.research-column {
+		max-width: 64rem; /* column width: 1rem = 16px */
+		margin-inline: auto;
+	}
+	.research-project {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+	.research-project h2 {
+		font-size: 2.25rem;
+		line-height: 1.15;
+		font-weight: 700;
+	}
+	.research-project > p {
+		font-size: 1.125rem;
+		line-height: 1.9;
+	}
+	.research-project figcaption {
+		text-align: left;
+		font-size: 0.95rem;
+		opacity: 0.7;
+		margin-top: 0.5rem;
+	}
+	.shrew-tree :global(svg) {
+		width: 100%;
+		height: auto;
+	}
+	.figure-pair {
+		display: grid;
+		gap: 1rem;
+	}
+	.figure-pair :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 1rem;
+	}
+	@media (min-width: 768px) {
+		.figure-pair {
+			grid-template-columns: var(--cols);
+			align-items: start;
+		}
+	}
+</style>

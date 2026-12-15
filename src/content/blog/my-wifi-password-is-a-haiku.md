@@ -1,4 +1,5 @@
 ---
+draft: true # demo post from the theme, kept as a template
 title: 'My Wi-Fi Password is a Haiku'
 description: |
   An exploration of a Wi-Fi password as a misunderstood work of art, a modern haiku of our times.

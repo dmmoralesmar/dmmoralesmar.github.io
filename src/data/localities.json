@@ -1,0 +1,359 @@
+[
+	{
+		"country": "Indonesia",
+		"locality": "Aceh, Gunung Bandahara",
+		"year": "2023",
+		"lat": 3.7323,
+		"lng": 97.7892
+	},
+	{
+		"country": "Indonesia",
+		"locality": "Aceh, Gunung Kemiri",
+		"year": "2023",
+		"lat": 3.7734,
+		"lng": 97.4787
+	},
+	{
+		"country": "Colombia",
+		"locality": "Amazonas, Arara",
+		"year": "2022",
+		"lat": -4.0413,
+		"lng": -70.0143
+	},
+	{
+		"country": "Colombia",
+		"locality": "Amazonas, El Encanto",
+		"year": "2022",
+		"lat": -1.7353,
+		"lng": -73.2117
+	},
+	{
+		"country": "Colombia",
+		"locality": "Amazonas, La Chorrera",
+		"year": "2019, 2021",
+		"lat": -1.5162,
+		"lng": -72.7082
+	},
+	{
+		"country": "Colombia",
+		"locality": "Amazonas, Leticia",
+		"year": "2021",
+		"lat": -4.2148,
+		"lng": -69.9395
+	},
+	{
+		"country": "Colombia",
+		"locality": "Amazonas, San Rafael",
+		"year": "2021",
+		"lat": -1.6831,
+		"lng": -73.2321
+	},
+	{
+		"country": "Colombia",
+		"locality": "Boyacá, Santa María",
+		"year": "2019",
+		"lat": 4.8779,
+		"lng": -73.2405
+	},
+	{
+		"country": "Colombia",
+		"locality": "Caldas, Manizales",
+		"year": "2024",
+		"lat": 5.0685,
+		"lng": -75.4467
+	},
+	{
+		"country": "Colombia",
+		"locality": "Caquetá, Andakíes",
+		"year": "2017",
+		"lat": 1.649,
+		"lng": -75.8945
+	},
+	{
+		"country": "Colombia",
+		"locality": "Casanare, Aguazul",
+		"year": "2013",
+		"lat": 5.0907,
+		"lng": -72.5033
+	},
+	{
+		"country": "Colombia",
+		"locality": "Casanare, Bélgica",
+		"year": "2015",
+		"lat": 5.3398,
+		"lng": -71.4881
+	},
+	{
+		"country": "Colombia",
+		"locality": "Casanare, La Palmita",
+		"year": "2015-2017",
+		"lat": 5.4183,
+		"lng": -71.6019
+	},
+	{
+		"country": "Colombia",
+		"locality": "Casanare, San Luis de palenque",
+		"year": "2013",
+		"lat": 5.2738,
+		"lng": -71.4113
+	},
+	{
+		"country": "Colombia",
+		"locality": "Casanare, Yopal",
+		"year": "2013",
+		"lat": 5.1301,
+		"lng": -72.1972
+	},
+	{
+		"country": "Colombia",
+		"locality": "Cauca, Popayán",
+		"year": "2024",
+		"lat": 2.3887,
+		"lng": -76.6545
+	},
+	{
+		"country": "Colombia",
+		"locality": "Cundinamarca, Fusagasugá",
+		"year": "2024",
+		"lat": 4.3597,
+		"lng": -74.3292
+	},
+	{
+		"country": "Colombia",
+		"locality": "Cundinamarca, La Palma",
+		"year": "2018",
+		"lat": 5.3689,
+		"lng": -74.4028
+	},
+	{
+		"country": "Colombia",
+		"locality": "Cundinamarca, La Vega",
+		"year": "2018",
+		"lat": 4.9069,
+		"lng": -74.3468
+	},
+	{
+		"country": "Colombia",
+		"locality": "Cundinamarca, San Juan de Rio Seco",
+		"year": "2016-2024",
+		"lat": 4.7546,
+		"lng": -74.6845
+	},
+	{
+		"country": "Colombia",
+		"locality": "Cundinamarca, Sasaima",
+		"year": "2018",
+		"lat": 4.8843,
+		"lng": -74.4168
+	},
+	{
+		"country": "Colombia",
+		"locality": "Cundinamarca, Subachoque",
+		"year": "2026",
+		"lat": 4.9969,
+		"lng": -74.1053
+	},
+	{
+		"country": "Colombia",
+		"locality": "Cundinamarca, Tenjo",
+		"year": "2018",
+		"lat": 4.9034,
+		"lng": -74.1285
+	},
+	{
+		"country": "Colombia",
+		"locality": "Guainía, Puerto Inírida",
+		"year": "2021",
+		"lat": 3.8098,
+		"lng": -67.8468
+	},
+	{
+		"country": "Colombia",
+		"locality": "Guaviare, Cerro Campana",
+		"year": "2018",
+		"lat": 1.3005,
+		"lng": -72.6262
+	},
+	{
+		"country": "Colombia",
+		"locality": "Guaviare, La Lindosa",
+		"year": "2017",
+		"lat": 2.4709,
+		"lng": -72.7453
+	},
+	{
+		"country": "Mexico",
+		"locality": "Hidalgo, Tenango de Doria",
+		"year": "2023",
+		"lat": 20.3219,
+		"lng": -98.2649
+	},
+	{
+		"country": "Colombia",
+		"locality": "Huila, El Quimbo I",
+		"year": "2016",
+		"lat": 2.366,
+		"lng": -75.6165
+	},
+	{
+		"country": "Colombia",
+		"locality": "Huila, El Quimbo II",
+		"year": "2016",
+		"lat": 2.2686,
+		"lng": -75.6639
+	},
+	{
+		"country": "Colombia",
+		"locality": "Meta, Caño Cafre",
+		"year": "2012",
+		"lat": 2.7223,
+		"lng": -73.7105
+	},
+	{
+		"country": "Colombia",
+		"locality": "Meta, Caño Canoas",
+		"year": "2014",
+		"lat": 2.4746,
+		"lng": -73.741
+	},
+	{
+		"country": "Colombia",
+		"locality": "Meta, Caño Cristales",
+		"year": "2014",
+		"lat": 2.264,
+		"lng": -73.7954
+	},
+	{
+		"country": "Colombia",
+		"locality": "Meta, Caño Diamante",
+		"year": "2014",
+		"lat": 2.6984,
+		"lng": -73.8174
+	},
+	{
+		"country": "Colombia",
+		"locality": "Meta, Carimagua",
+		"year": "2012",
+		"lat": 4.5774,
+		"lng": -71.3404
+	},
+	{
+		"country": "Colombia",
+		"locality": "Meta, San Martín de los Llanos",
+		"year": "2013",
+		"lat": 3.5194,
+		"lng": -73.4064
+	},
+	{
+		"country": "Colombia",
+		"locality": "Nariño, La Cocha",
+		"year": "2024",
+		"lat": 1.0324,
+		"lng": -77.1422
+	},
+	{
+		"country": "Colombia",
+		"locality": "Norte de Santander, Ocaña",
+		"year": "2013",
+		"lat": 8.2732,
+		"lng": -73.3857
+	},
+	{
+		"country": "Mexico",
+		"locality": "Chiapas, Chimalapas",
+		"year": "2025",
+		"lat": 16.7925,
+		"lng": -94.6646
+	},
+	{
+		"country": "Mexico",
+		"locality": "Oaxaca, Santa Catarina Ixtepeji",
+		"year": "2023",
+		"lat": 17.1774,
+		"lng": -96.6135
+	},
+	{
+		"country": "Colombia",
+		"locality": "Providencia y Santa Catalina",
+		"year": "2019",
+		"lat": 13.354,
+		"lng": -81.3722
+	},
+	{
+		"country": "Colombia",
+		"locality": "Putumayo, La Paya",
+		"year": "2016",
+		"lat": 0.0721,
+		"lng": -75.0532
+	},
+	{
+		"country": "Colombia",
+		"locality": "Santander, Guanentá Alto Río Fonse",
+		"year": "2026",
+		"lat": 5.977,
+		"lng": -73.0846
+	},
+	{
+		"country": "Colombia",
+		"locality": "Santander, Puerto Parra",
+		"year": "2017",
+		"lat": 6.7273,
+		"lng": -74.1308
+	},
+	{
+		"country": "Colombia",
+		"locality": "Santander, Yariguíes",
+		"year": "2012",
+		"lat": 6.6847,
+		"lng": -73.4357
+	},
+	{
+		"country": "Colombia",
+		"locality": "Santander, Zapatoca",
+		"year": "2012",
+		"lat": 6.818,
+		"lng": -73.2841
+	},
+	{
+		"country": "Colombia",
+		"locality": "Valle del Cauca, Bahía Málaga",
+		"year": "2021",
+		"lat": 4.0094,
+		"lng": -77.2036
+	},
+	{
+		"country": "Colombia",
+		"locality": "Vaupés, Jirijirimo",
+		"year": "2018",
+		"lat": 0.0257,
+		"lng": -70.9841
+	},
+	{
+		"country": "Colombia",
+		"locality": "Vaupés, Yavareté",
+		"year": "2018",
+		"lat": 1.0652,
+		"lng": -69.3625
+	},
+	{
+		"country": "Colombia",
+		"locality": "Vichada, Akae",
+		"year": "2022",
+		"lat": 5.2332,
+		"lng": -70.0991
+	},
+	{
+		"country": "Colombia",
+		"locality": "Vichada, La Pedregosa",
+		"year": "2017",
+		"lat": 6.0803,
+		"lng": -67.7254
+	},
+	{
+		"country": "Colombia",
+		"locality": "Vichada, Mataven",
+		"year": "2017",
+		"lat": 4.4341,
+		"lng": -67.8716
+	}
+]

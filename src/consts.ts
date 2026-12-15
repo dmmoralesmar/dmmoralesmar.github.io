@@ -1,13 +1,14 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = 'Field Biolgy'
-export const SITE_DESCRIPTION = 'SSSSS'
+export const SITE_TITLE = 'Darwin Morales'
+export const SITE_DESCRIPTION =
+	'Darwin M. Morales Martínez, mammalogist and PhD candidate at Louisiana State University. Field-based research on the diversity, evolution and conservation of Neotropical small mammals.'
 
 // If you deploy to a subdirectory, set the `WEBSITE_BASE` here.
 // e.g. '/blog' if you are deploying to example.com/blog
 // Leave it as an empty string if you are deploying to a root domain (e.g. example.com)
-export const SITE_BASE = '/saral-theme-astro' //directory name
+export const SITE_BASE = ''
 
 export const SocialLinks = [
 	{
@@ -33,24 +34,10 @@ export const SocialLinks = [
 ]
 
 export const WebsiteLinks = [
-	{
-		name: 'Home',
-		url: '',
-	},
-	{
-		name: 'Research',
-		url: 'blog',
-	},
-	{
-		name: 'about',
-		url: 'about',
-	},
-	{
-		name: 'Publications',
-		url: 'publications',
-	},
-	{
-		name: 'Photography',
-		url: 'photography',
-	},
+	{ name: 'Home', url: '' },
+	{ name: 'Research', url: 'research' },
+	{ name: 'Publications', url: 'publications' },
+	{ name: 'Media', url: 'media' },
+	{ name: 'Blog', url: 'blog' },
+	{ name: 'Photography', url: 'photography' },
 ]
